@@ -1,18 +1,14 @@
-# 🏦 Event Driven Bank
-
 > A modern, event-driven banking platform built with **CQRS**, **microservices**, and **asynchronous processing** for scalability, resilience, and high availability.
 
----
 
-## 📚 Table of Contents
+# 📚 Table of Contents
 1. [Overview](#-overview)
 2. [Architecture](#-architecture)
 3. [Core Components](#-core-components)
 4. [Repository Structure](#-repository-structure)
 
----
 
-## 🚀 Overview
+# 🚀 Overview
 
 **Event Driven Bank** is composed of multiple independent microservices organized by business domains:
 
@@ -22,9 +18,8 @@
 
 Services communicate asynchronously using **RabbitMQ** or **Kafka**, ensuring resilience and loose coupling.
 
----
 
-## 🏗 Architecture
+# 🏗 Architecture
 
 ```mermaid
 graph TB
@@ -61,51 +56,47 @@ Monitoring[📊 Monitoring - Prometheus/Grafana]
 end
 ```
 
----
 
-## 🔹 Core Components
+# 🔹 Core Components
 
-### 🏦 Account Service
+## 🏦 Account Service
 
 - Bank account CRUD operations
 - Balance management
 - Account status control
 
-### 💳 Transaction Service (Command Side)
+## 💳 Transaction Service (Command Side)
 
 - Initiates transactions
 - Performs initial validations
 - Publishes events to the message broker
 
-### ⚡ Transaction Processor
+## ⚡ Transaction Processor
 
 - Asynchronous transaction processing
 - Balance validation
 - Business rule enforcement
 
-### 📊 Transaction Query (Read Side)
+## 📊 Transaction Query (Read Side)
 
 - Optimized queries
 - Reports and statements
 - Aggregations
 
----
 
-### 📦 Repository Structure
+# 📦 Repository Structure
 
 ```
-github.com/bank-services/
+github.com/event-driven-bank/
 ├── customer-service
 ├── account-service
-└── transaction-service
-
-github.com/bank-apps/
-└── customer-web-portal
-
-github.com/bank-platform/
-├── api-gateway
-├── kubernetes-configs
-├── terraform-modules
-├── monitoring-stack
-└── ci-cd-pipelines
+└── backed-transaction-service
+|
+└── forntend-customer-web-portal
+|
+├── platform-api-gateway
+├── platform-kubernetes-configs
+├── platform-terraform-modules
+├── platform-monitoring-stack
+└── platform-ci-cd-pipelines
 ```
